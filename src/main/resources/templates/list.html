@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h1>Medical Visits</h1>
+
+<a href="/new">Create</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Diagnosis</th><th>Actions</th>
+    </tr>
+
+    <tr th:each="v : ${visites}">
+        <td th:text="${v.idVisita}"></td>
+        <td th:text="${v.nomPacient}"></td>
+        <td th:text="${v.nomMetge}"></td>
+        <td th:text="${v.data}"></td>
+        <td th:text="${v.diagnostic}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${v.idVisita}}">Edit</a>
+            <a th:href="@{'/delete/' + ${v.idVisita}}">Delete</a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

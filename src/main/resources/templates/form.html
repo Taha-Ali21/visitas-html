@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h1>Form</h1>
+
+<form th:action="@{/save}" th:object="${visita}" method="post">
+
+    <input type="hidden" th:field="*{idVisita}" />
+
+    Patient: <input type="text" th:field="*{nomPacient}" required><br>
+    Doctor: <input type="text" th:field="*{nomMetge}" required><br>
+    Date: <input type="date" th:field="*{data}" required><br>
+    Diagnosis: <input type="text" th:field="*{diagnostic}" required><br>
+
+    <button type="submit">Save</button>
+
+</form>
+
+<a href="/">Back</a>
+
+</body>
+</html>
